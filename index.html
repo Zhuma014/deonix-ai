@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deonix Virtual Architect | Enterprise Support</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Брендовые цвета Deonix */
+            --chat--header--background: #002b5c;
+            --chat--header--color: #ffffff;
+            --chat--message--bot--background: #ffffff;
+            --chat--message--user--background: #0052cc;
+            --chat--message--user--color: #ffffff;
+            --chat--cta--background: #0052cc;
+            --chat--toggle-button--background: #002b5c;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="padding: 50px; text-align: center;">
+        <h1>Deonix Knowledge Base</h1>
+        <p>Нажмите на иконку в углу, чтобы начать диалог с ассистентом.</p>
+    </div>
+
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+        createChat({
+            // Заменили localhost на адрес ngrok
+            webhookUrl: 'https://c975ff87f5e5.ngrok-free.app/webhook/a5759808-eedf-45d8-b7e2-60709ebd52af/chat',
+	    webhookConfig: {
+                method: 'POST',
+                headers: {
+                    'ngrok-skip-browser-warning': '1' // Убирает заглушку ngrok
+                }
+            },
+            mode: 'window', 
+            showWelcomeScreen: true,
+            title: 'Deonix Architect',
+            subtitle: 'Линия экспертной поддержки',
+            i18n: {
+                en: {
+                    title: 'Deonix Virtual Assistant',
+                    subtitle: 'Поддержка 24/7',
+                    inputPlaceholder: 'Напишите ваш вопрос...',
+                    welcomeHeader: 'Добро пожаловать! 👋',
+                    welcomeMessage: 'Я помогу вам с решениями Informatica и виртуализацией.',
+                    userName: 'Вы',
+                    botName: 'Архитектор Deonix',
+                    sendButtonText: 'Отправить',
+                }
+            },
+            initialMessages: [
+                'Здравствуйте! Я — виртуальный ассистент Deonix.',
+                'Чем могу быть полезен вашему бизнесу сегодня?'
+            ]
+        });
+    </script>
+</body>
+</html>
