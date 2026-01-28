@@ -24,6 +24,16 @@
             --chat--message--user--color: #ffffff;
             --chat--cta--background: #0052cc;
             --chat--toggle-button--background: #002b5c;
+            
+            /* Настройка уменьшенного размера чата */
+            --chat--window--width: 400px;
+            --chat--window--height: 550px;
+        }
+
+        /* Дополнительная фиксация размера для некоторых браузеров */
+        .n8n-chat-window {
+            max-width: 400px !important;
+            max-height: 550px !important;
         }
     </style>
 </head>
@@ -31,39 +41,38 @@
 
     <div style="padding: 50px; text-align: center;">
         <h1>Deonix Knowledge Base</h1>
-        <p>Нажмите на иконку в углу, чтобы начать диалог с ассистентом.</p>
+        <p>Нажмите на иконку в углу, чтобы начать диалог с Виртуальным архитектором.</p>
     </div>
 
     <script type="module">
         import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
         createChat({
-            // Заменили localhost на адрес ngrok
             webhookUrl: 'https://c975ff87f5e5.ngrok-free.app/webhook/a5759808-eedf-45d8-b7e2-60709ebd52af/chat',
-	    webhookConfig: {
+            webhookConfig: {
                 method: 'POST',
                 headers: {
-                    'ngrok-skip-browser-warning': '1' // Убирает заглушку ngrok
+                    'ngrok-skip-browser-warning': '1'
                 }
             },
             mode: 'window', 
             showWelcomeScreen: true,
-            title: 'Deonix Architect',
+            title: 'Deonix Virtual Architect',
             subtitle: 'Линия экспертной поддержки',
             i18n: {
                 en: {
-                    title: 'Deonix Virtual Assistant',
-                    subtitle: 'Поддержка 24/7',
+                    title: 'Deonix Virtual Architect',
+                    subtitle: 'Экспертная поддержка 24/7',
                     inputPlaceholder: 'Напишите ваш вопрос...',
                     welcomeHeader: 'Добро пожаловать! 👋',
-                    welcomeMessage: 'Я помогу вам с решениями Informatica и виртуализацией.',
+                    welcomeMessage: 'Я помогу вам с решениями Informatica и вопросами архитектуры.',
                     userName: 'Вы',
                     botName: 'Архитектор Deonix',
                     sendButtonText: 'Отправить',
                 }
             },
             initialMessages: [
-                'Здравствуйте! Я — виртуальный ассистент Deonix.',
+                'Здравствуйте! Я — Виртуальный архитектор Deonix.',
                 'Чем могу быть полезен вашему бизнесу сегодня?'
             ]
         });
